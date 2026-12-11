@@ -10,9 +10,7 @@ class Hotel {
     private int roomNumber;
     private String roomType;
     private double roomPrice;
-    private boolean booked;
 
-    
     Hotel(int bookingId, String customerName,
           int roomNumber, String roomType, double roomPrice) {
 
@@ -21,10 +19,8 @@ class Hotel {
         this.roomNumber = roomNumber;
         this.roomType = roomType;
         this.roomPrice = roomPrice;
-        this.booked = true;
     }
 
-    
     public int getBookingId() {
         return bookingId;
     }
@@ -37,7 +33,14 @@ class Hotel {
         return roomPrice;
     }
 
-   
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public int getRoomNumber() {
+        return roomNumber;
+    }
+
     public void displayHotel() {
 
         System.out.println("Booking ID: " + bookingId);
@@ -45,17 +48,9 @@ class Hotel {
         System.out.println("Room Number: " + roomNumber);
         System.out.println("Room Type: " + roomType);
         System.out.println("Room Price: Rs. " + roomPrice);
-
-        if (booked) {
-            System.out.println("Status: Booked");
-        } else {
-            System.out.println("Status: Available");
-        }
-
         System.out.println("----------------------");
     }
 
-    
     public void updateHotel(String customerName,
                             int roomNumber, String roomType,
                             double roomPrice) {
@@ -65,19 +60,7 @@ class Hotel {
         this.roomType = roomType;
         this.roomPrice = roomPrice;
     }
-
-
-    public String getCustomerName() {
-        return customerName;
-    }
-
-   
-    public int getRoomNumber() {
-        return roomNumber;
-    }
-
 }
-
 
 public class home {
 
@@ -86,7 +69,6 @@ public class home {
     static Hotel hotels[] = new Hotel[100];
 
     static int count = 0;
-
 
     static void addHotel() {
 
@@ -99,7 +81,6 @@ public class home {
         int id = sc.nextInt();
         sc.nextLine();
 
-        
         if (searchHotelById(id) != null) {
             System.out.println("Booking ID Already Exists!");
             return;
@@ -111,7 +92,7 @@ public class home {
         System.out.print("Enter Room Number: ");
         int room = sc.nextInt();
         sc.nextLine();
-14:24 11-12-2026
+
         System.out.print("Enter Room Type: ");
         String type = sc.nextLine();
 
@@ -123,7 +104,6 @@ public class home {
             return;
         }
 
-        
         hotels[count] = new Hotel(id, name, room, type, price);
 
         count++;
@@ -131,7 +111,6 @@ public class home {
         System.out.println("Hotel Booking Added Successfully!");
     }
 
-    
     static Hotel searchHotelById(int id) {
 
         for (int i = 0; i < count; i++) {
@@ -144,7 +123,6 @@ public class home {
         return null;
     }
 
-    
     static void searchHotel() {
 
         System.out.print("Enter Booking ID: ");
@@ -159,7 +137,6 @@ public class home {
         }
     }
 
-   
     static void displayHotels() {
 
         if (count == 0) {
@@ -174,7 +151,6 @@ public class home {
         }
     }
 
-    
     static void updateHotel() {
 
         System.out.print("Enter Booking ID to Update: ");
@@ -212,7 +188,6 @@ public class home {
         }
     }
 
-    
     static void deleteHotel() {
 
         System.out.print("Enter Booking ID to Delete: ");
@@ -245,7 +220,6 @@ public class home {
         }
     }
 
-    
     static void searchByRoomType() {
 
         sc.nextLine();
@@ -270,7 +244,6 @@ public class home {
         }
     }
 
-
     static void calculateTotal() {
 
         if (count == 0) {
@@ -281,7 +254,6 @@ public class home {
         double total = 0;
 
         for (int i = 0; i < count; i++) {
-
             total = total + hotels[i].getRoomPrice();
         }
 
@@ -289,7 +261,6 @@ public class home {
         System.out.println("Total Booking Amount: Rs. " + total);
     }
 
-    
     public static void main(String[] args) {
 
         int choice;
@@ -354,5 +325,3 @@ public class home {
         sc.close();
     }
 }
-
-
