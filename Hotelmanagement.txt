@@ -5,7 +5,7 @@ import java.util.Scanner;
 
 class Hotel {
 
-    private int bookingId;ch
+    private int bookingId;
     private String customerName;
     private int roomNumber;
     private String roomType;
