@@ -1,6 +1,7 @@
 
 package sprint1;
 
+import java.util.HashMap;
 import java.util.Scanner;
 
 class Hotel {
@@ -33,14 +34,6 @@ class Hotel {
         return roomPrice;
     }
 
-    public String getCustomerName() {
-        return customerName;
-    }
-
-    public int getRoomNumber() {
-        return roomNumber;
-    }
-
     public void displayHotel() {
 
         System.out.println("Booking ID: " + bookingId);
@@ -66,22 +59,15 @@ public class home {
 
     static Scanner sc = new Scanner(System.in);
 
-    static Hotel hotels[] = new Hotel[100];
-
-    static int count = 0;
+    static HashMap<Integer, Hotel> hotels = new HashMap<>();
 
     static void addHotel() {
-
-        if (count == hotels.length) {
-            System.out.println("Hotel Booking Limit Reached!");
-            return;
-        }
 
         System.out.print("Enter Booking ID: ");
         int id = sc.nextInt();
         sc.nextLine();
 
-        if (searchHotelById(id) != null) {
+        if (hotels.containsKey(id)) {
             System.out.println("Booking ID Already Exists!");
             return;
         }
@@ -104,23 +90,16 @@ public class home {
             return;
         }
 
-        hotels[count] = new Hotel(id, name, room, type, price);
+        Hotel hotel = new Hotel(id, name, room, type, price);
 
-        count++;
+        hotels.put(id, hotel);
 
         System.out.println("Hotel Booking Added Successfully!");
     }
 
     static Hotel searchHotelById(int id) {
 
-        for (int i = 0; i < count; i++) {
-
-            if (hotels[i].getBookingId() == id) {
-                return hotels[i];
-            }
-        }
-
-        return null;
+        return hotels.get(id);
     }
 
     static void searchHotel() {
@@ -139,15 +118,15 @@ public class home {
 
     static void displayHotels() {
 
-        if (count == 0) {
+        if (hotels.isEmpty()) {
             System.out.println("No Hotel Bookings Available!");
             return;
         }
 
         System.out.println("\n===== ALL HOTEL BOOKINGS =====");
 
-        for (int i = 0; i < count; i++) {
-            hotels[i].displayHotel();
+        for (Hotel hotel : hotels.values()) {
+            hotel.displayHotel();
         }
     }
 
@@ -193,25 +172,9 @@ public class home {
         System.out.print("Enter Booking ID to Delete: ");
         int id = sc.nextInt();
 
-        int index = -1;
+        if (hotels.containsKey(id)) {
 
-        for (int i = 0; i < count; i++) {
-
-            if (hotels[i].getBookingId() == id) {
-                index = i;
-                break;
-            }
-        }
-
-        if (index != -1) {
-
-            for (int i = index; i < count - 1; i++) {
-                hotels[i] = hotels[i + 1];
-            }
-
-            hotels[count - 1] = null;
-
-            count--;
+            hotels.remove(id);
 
             System.out.println("Booking Deleted Successfully!");
 
@@ -229,11 +192,11 @@ public class home {
 
         boolean found = false;
 
-        for (int i = 0; i < count; i++) {
+        for (Hotel hotel : hotels.values()) {
 
-            if (hotels[i].getRoomType().equalsIgnoreCase(type)) {
+            if (hotel.getRoomType().equalsIgnoreCase(type)) {
 
-                hotels[i].displayHotel();
+                hotel.displayHotel();
 
                 found = true;
             }
@@ -246,18 +209,18 @@ public class home {
 
     static void calculateTotal() {
 
-        if (count == 0) {
+        if (hotels.isEmpty()) {
             System.out.println("No Hotel Bookings Available!");
             return;
         }
 
         double total = 0;
 
-        for (int i = 0; i < count; i++) {
-            total = total + hotels[i].getRoomPrice();
+        for (Hotel hotel : hotels.values()) {
+            total = total + hotel.getRoomPrice();
         }
 
-        System.out.println("Total Bookings: " + count);
+        System.out.println("Total Bookings: " + hotels.size());
         System.out.println("Total Booking Amount: Rs. " + total);
     }
 
