@@ -1,0 +1,358 @@
+
+package sprint1;
+
+import java.util.Scanner;
+
+class Hotel {
+
+    private int bookingId;ch
+    private String customerName;
+    private int roomNumber;
+    private String roomType;
+    private double roomPrice;
+    private boolean booked;
+
+    
+    Hotel(int bookingId, String customerName,
+          int roomNumber, String roomType, double roomPrice) {
+
+        this.bookingId = bookingId;
+        this.customerName = customerName;
+        this.roomNumber = roomNumber;
+        this.roomType = roomType;
+        this.roomPrice = roomPrice;
+        this.booked = true;
+    }
+
+    
+    public int getBookingId() {
+        return bookingId;
+    }
+
+    public String getRoomType() {
+        return roomType;
+    }
+
+    public double getRoomPrice() {
+        return roomPrice;
+    }
+
+   
+    public void displayHotel() {
+
+        System.out.println("Booking ID: " + bookingId);
+        System.out.println("Customer Name: " + customerName);
+        System.out.println("Room Number: " + roomNumber);
+        System.out.println("Room Type: " + roomType);
+        System.out.println("Room Price: Rs. " + roomPrice);
+
+        if (booked) {
+            System.out.println("Status: Booked");
+        } else {
+            System.out.println("Status: Available");
+        }
+
+        System.out.println("----------------------");
+    }
+
+    
+    public void updateHotel(String customerName,
+                            int roomNumber, String roomType,
+                            double roomPrice) {
+
+        this.customerName = customerName;
+        this.roomNumber = roomNumber;
+        this.roomType = roomType;
+        this.roomPrice = roomPrice;
+    }
+
+
+    public String getCustomerName() {
+        return customerName;
+    }
+
+   
+    public int getRoomNumber() {
+        return roomNumber;
+    }
+
+}
+
+
+public class home {
+
+    static Scanner sc = new Scanner(System.in);
+
+    static Hotel hotels[] = new Hotel[100];
+
+    static int count = 0;
+
+
+    static void addHotel() {
+
+        if (count == hotels.length) {
+            System.out.println("Hotel Booking Limit Reached!");
+            return;
+        }
+
+        System.out.print("Enter Booking ID: ");
+        int id = sc.nextInt();
+        sc.nextLine();
+
+        
+        if (searchHotelById(id) != null) {
+            System.out.println("Booking ID Already Exists!");
+            return;
+        }
+
+        System.out.print("Enter Customer Name: ");
+        String name = sc.nextLine();
+
+        System.out.print("Enter Room Number: ");
+        int room = sc.nextInt();
+        sc.nextLine();
+14:24 11-12-2026
+        System.out.print("Enter Room Type: ");
+        String type = sc.nextLine();
+
+        System.out.print("Enter Room Price: ");
+        double price = sc.nextDouble();
+
+        if (price <= 0) {
+            System.out.println("Invalid Room Price!");
+            return;
+        }
+
+        
+        hotels[count] = new Hotel(id, name, room, type, price);
+
+        count++;
+
+        System.out.println("Hotel Booking Added Successfully!");
+    }
+
+    
+    static Hotel searchHotelById(int id) {
+
+        for (int i = 0; i < count; i++) {
+
+            if (hotels[i].getBookingId() == id) {
+                return hotels[i];
+            }
+        }
+
+        return null;
+    }
+
+    
+    static void searchHotel() {
+
+        System.out.print("Enter Booking ID: ");
+        int id = sc.nextInt();
+
+        Hotel h = searchHotelById(id);
+
+        if (h != null) {
+            h.displayHotel();
+        } else {
+            System.out.println("Booking Not Found!");
+        }
+    }
+
+   
+    static void displayHotels() {
+
+        if (count == 0) {
+            System.out.println("No Hotel Bookings Available!");
+            return;
+        }
+
+        System.out.println("\n===== ALL HOTEL BOOKINGS =====");
+
+        for (int i = 0; i < count; i++) {
+            hotels[i].displayHotel();
+        }
+    }
+
+    
+    static void updateHotel() {
+
+        System.out.print("Enter Booking ID to Update: ");
+        int id = sc.nextInt();
+        sc.nextLine();
+
+        Hotel h = searchHotelById(id);
+
+        if (h != null) {
+
+            System.out.print("Enter New Customer Name: ");
+            String name = sc.nextLine();
+
+            System.out.print("Enter New Room Number: ");
+            int room = sc.nextInt();
+            sc.nextLine();
+
+            System.out.print("Enter New Room Type: ");
+            String type = sc.nextLine();
+
+            System.out.print("Enter New Room Price: ");
+            double price = sc.nextDouble();
+
+            if (price <= 0) {
+                System.out.println("Invalid Room Price!");
+                return;
+            }
+
+            h.updateHotel(name, room, type, price);
+
+            System.out.println("Booking Updated Successfully!");
+
+        } else {
+            System.out.println("Booking Not Found!");
+        }
+    }
+
+    
+    static void deleteHotel() {
+
+        System.out.print("Enter Booking ID to Delete: ");
+        int id = sc.nextInt();
+
+        int index = -1;
+
+        for (int i = 0; i < count; i++) {
+
+            if (hotels[i].getBookingId() == id) {
+                index = i;
+                break;
+            }
+        }
+
+        if (index != -1) {
+
+            for (int i = index; i < count - 1; i++) {
+                hotels[i] = hotels[i + 1];
+            }
+
+            hotels[count - 1] = null;
+
+            count--;
+
+            System.out.println("Booking Deleted Successfully!");
+
+        } else {
+            System.out.println("Booking Not Found!");
+        }
+    }
+
+    
+    static void searchByRoomType() {
+
+        sc.nextLine();
+
+        System.out.print("Enter Room Type: ");
+        String type = sc.nextLine();
+
+        boolean found = false;
+
+        for (int i = 0; i < count; i++) {
+
+            if (hotels[i].getRoomType().equalsIgnoreCase(type)) {
+
+                hotels[i].displayHotel();
+
+                found = true;
+            }
+        }
+
+        if (!found) {
+            System.out.println("No Booking Found for This Room Type!");
+        }
+    }
+
+
+    static void calculateTotal() {
+
+        if (count == 0) {
+            System.out.println("No Hotel Bookings Available!");
+            return;
+        }
+
+        double total = 0;
+
+        for (int i = 0; i < count; i++) {
+
+            total = total + hotels[i].getRoomPrice();
+        }
+
+        System.out.println("Total Bookings: " + count);
+        System.out.println("Total Booking Amount: Rs. " + total);
+    }
+
+    
+    public static void main(String[] args) {
+
+        int choice;
+
+        do {
+
+            System.out.println("\n===== HOTEL MANAGEMENT SYSTEM =====");
+
+            System.out.println("1. Add Hotel Booking");
+            System.out.println("2. Display All Bookings");
+            System.out.println("3. Search Booking");
+            System.out.println("4. Update Booking");
+            System.out.println("5. Delete Booking");
+            System.out.println("6. Search By Room Type");
+            System.out.println("7. Calculate Total Booking Amount");
+            System.out.println("8. Exit");
+
+            System.out.print("Enter Your Choice: ");
+
+            choice = sc.nextInt();
+
+            switch (choice) {
+
+                case 1:
+                    addHotel();
+                    break;
+
+                case 2:
+                    displayHotels();
+                    break;
+
+                case 3:
+                    searchHotel();
+                    break;
+
+                case 4:
+                    updateHotel();
+                    break;
+
+                case 5:
+                    deleteHotel();
+                    break;
+
+                case 6:
+                    searchByRoomType();
+                    break;
+
+                case 7:
+                    calculateTotal();
+                    break;
+
+                case 8:
+                    System.out.println("Thank You for Using Hotel Management System!");
+                    break;
+
+                default:
+                    System.out.println("Invalid Choice!");
+            }
+
+        } while (choice != 8);
+
+        sc.close();
+    }
+}
+
+
